@@ -6,11 +6,13 @@ RUN a2enmod rewrite
 # السماح بالـ .htaccess
 RUN sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
 
-# تثبيت curl
+# تثبيت مكتبات النظام + إضافات PHP (curl + zip)
 RUN apt-get update && apt-get install -y \
         libcurl4-openssl-dev \
+        libzip-dev \
         unzip \
-    && docker-php-ext-install curl \
+        zip \
+    && docker-php-ext-install curl zip \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
